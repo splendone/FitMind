@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/运动记录/list/list",
+    "pages/运动记录/add/add",
+    "pages/健身计划/index/index",
+    "pages/数据统计/index/index",
+    "pages/社区/index/index",
+    "pages/user/user"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#13C2C2",
+    "navigationBarTitleText": "FitMind健身",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#13C2C2",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/运动记录/list/list",
+        "text": "运动记录",
+        "iconPath": "images/record.png",
+        "selectedIconPath": "images/record-active.png"
+      },
+      {
+        "pagePath": "pages/健身计划/index/index",
+        "text": "健身计划",
+        "iconPath": "images/plan.png",
+        "selectedIconPath": "images/plan-active.png"
+      },
+      {
+        "pagePath": "pages/数据统计/index/index",
+        "text": "数据统计",
+        "iconPath": "images/stat.png",
+        "selectedIconPath": "images/stat-active.png"
+      },
+      {
+        "pagePath": "pages/社区/index/index",
+        "text": "社区",
+        "iconPath": "images/community.png",
+        "selectedIconPath": "images/community-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

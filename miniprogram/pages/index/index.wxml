@@ -1,0 +1,77 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 欢迎信息 -->
+  <view class="welcome-section">
+    <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}"></image>
+    <view class="welcome-text">
+      <text class="nickname">{{userInfo.nickName || '用户'}}</text>
+      <text class="greeting">，今天也要加油运动哦！</text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-entry">
+    <view class="entry-item" bindtap="goToAddRecord">
+      <image class="entry-icon" src="/images/add-record.png"></image>
+      <text class="entry-text">添加运动</text>
+    </view>
+    <view class="entry-item" bindtap="goToFitnessPlan">
+      <image class="entry-icon" src="/images/plan.png"></image>
+      <text class="entry-text">健身计划</text>
+    </view>
+    <view class="entry-item" bindtap="goToDataStats">
+      <image class="entry-icon" src="/images/stat.png"></image>
+      <text class="entry-text">数据统计</text>
+    </view>
+    <view class="entry-item" bindtap="goToCommunity">
+      <image class="entry-icon" src="/images/community.png"></image>
+      <text class="entry-text">社区</text>
+    </view>
+  </view>
+
+  <!-- 今日数据 -->
+  <view class="today-data">
+    <view class="data-title">今日数据</view>
+    <view class="data-list">
+      <view class="data-item">
+        <text class="data-value">{{todayData.steps || 0}}</text>
+        <text class="data-label">步数</text>
+      </view>
+      <view class="data-item">
+        <text class="data-value">{{todayData.calories || 0}}</text>
+        <text class="data-label">卡路里</text>
+      </view>
+      <view class="data-item">
+        <text class="data-value">{{todayData.distance || 0}}km</text>
+        <text class="data-label">距离</text>
+      </view>
+      <view class="data-item">
+        <text class="data-value">{{todayData.duration || 0}}min</text>
+        <text class="data-label">运动时长</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近运动记录 -->
+  <view class="recent-records">
+    <view class="section-header">
+      <text class="section-title">最近运动</text>
+      <text class="more" bindtap="goToRecordList">查看全部</text>
+    </view>
+    <view class="record-list">
+      <block wx:if="recentRecords.length > 0">
+        <view class="record-item" wx:for="{{recentRecords}}" wx:key="id" bindtap="goToRecordDetail" data-id="{{item.id}}">
+          <view class="record-type">{{item.exerciseType}}</view>
+          <view class="record-info">
+            <text class="record-time">{{item.createdAt}}</text>
+            <text class="record-duration">{{item.duration}}分钟</text>
+            <text class="record-calories">{{item.calories}}卡路里</text>
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="empty">暂无运动记录</view>
+      </block>
+    </view>
+  </view>
+</view>
